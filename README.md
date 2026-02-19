@@ -30,7 +30,8 @@ It produces:
   - numeric token preservation,
   - proper noun overlap,
   - warnings for drift/fallback conditions.
-
+ ## Technical ability:
+  - It supports chunk-aware processing, strict iterative retries with clear/fail criteria, automatic hybrid fallback safety, numeric/proper-noun preservation checks, and structured JSON diagnostics. Based on your testing, it is consistently scoring above 93% “human-written” on your detector benchmark.
 ## Setup (Docker-first)
 
 ### Prerequisites
