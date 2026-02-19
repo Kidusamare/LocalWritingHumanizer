@@ -1,0 +1,22 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama-data:/root/.ollama
+    ports:
+      - "11434:11434"
+
+  humanizer:
+    build: .
+    depends_on:
+      - ollama
+    environment:
+      OLLAMA_ENDPOINT: http://ollama:11434
+    volumes:
+      - ./:/app
+      - ./data:/data
+    working_dir: /app
+    entrypoint: ["python", "humanizer.py"]
+
+volumes:
+  ollama-data:
