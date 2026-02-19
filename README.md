@@ -1,5 +1,12 @@
 # Humanizer CLI (Offline, No-Cost, Docker-First)
 
+## First 60 Seconds
+Assumes Docker is installed, local Ollama is running on `http://127.0.0.1:11434`, and `qwen3:1.7b` is already pulled.
+
+```bash
+mkdir -p data && cp input.txt data/input.txt && docker compose build humanizer && docker run --rm --network host -v "$PWD":/app -w /app humanizer-humanizer iterative --input /app/data/input.txt --output /app/data/output_iterative.txt --report /app/data/report_iterative.json --chunk-report /app/data/chunk_report_iterative.json --engine hybrid --ollama-model qwen3:1.7b --ollama-endpoint http://127.0.0.1:11434 --chunk-size 1200 --max-attempts 4 --seed 42
+```
+
 ## Purpose
 `humanizer.py` rewrites AI-like text into more natural, readable prose while preserving meaning and factual details.
 
